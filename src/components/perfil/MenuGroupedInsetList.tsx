@@ -16,7 +16,8 @@ import {
   LogOut, 
   Trash2, 
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles
 } from 'lucide-react';
 import type { DadosPerfilUsuario } from '../../types';
 
@@ -29,6 +30,7 @@ interface MenuGroupedInsetListProps {
   onAbrirNotificacoes: () => void;
   onAbrirAlterarSenha: () => void;
   onExportarBackupLGPD: () => void;
+  onAbrirSobreJejuar: () => void;
   onAbrirModalLogout: () => void;
   onAbrirModalExcluir: () => void;
 }
@@ -42,6 +44,7 @@ export const MenuGroupedInsetList: React.FC<MenuGroupedInsetListProps> = ({
   onAbrirNotificacoes,
   onAbrirAlterarSenha,
   onExportarBackupLGPD,
+  onAbrirSobreJejuar,
   onAbrirModalLogout,
   onAbrirModalExcluir,
 }) => {
@@ -232,6 +235,28 @@ export const MenuGroupedInsetList: React.FC<MenuGroupedInsetListProps> = ({
               </div>
             </div>
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          </button>
+
+          {/* Sobre o Jejuar & Nossa Missão */}
+          <button
+            type="button"
+            onClick={onAbrirSobreJejuar}
+            className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between hover:bg-slate-50/80 active:bg-slate-100/60 transition-colors cursor-pointer group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#00C975] flex items-center justify-center">
+                <Sparkles className="w-4 h-4 stroke-[2]" />
+              </div>
+              <div className="text-left">
+                <span className="text-sm font-bold text-[#0B2246] block group-hover:text-[#00C975] transition-colors">
+                  Sobre o Jejuar & Nossa Missão
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  Propósito, valores e tríade metabólica
+                </span>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
           {/* Sair da Conta (Logout) */}

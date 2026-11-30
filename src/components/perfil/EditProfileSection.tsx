@@ -1,7 +1,7 @@
 /**
  * @file EditProfileSection.tsx
  * @description Tela cheia de Edição de Perfil e Dados do Onboarding (EditProfileSection) do aplicativo Jejuar.
- * Projetada com UX/UI mobile de alto nível:
+ * Projetada com UX/UI mobile de alto nível (100% Modo Claro harmonizado com o app):
  * - Assume 100% da tela (fixed inset-0 z-[60]), encobrindo o cabeçalho global e o menu inferior do app.
  * - Cabeçalho superior fixo e rodapé fixo na zona do polegar (Safe Area) com o botão Salvar Alterações.
  * - Bloco 1 (Dados Pessoais): Nome Completo (obrigatório), CPF (opcional com validação real) e Data de Nascimento (opcional com cálculo de idade).
@@ -60,43 +60,43 @@ const OPCOES_OBJETIVO = [
     id: 'perder_peso',
     titulo: 'Perder peso',
     icone: Scale,
-    corIcone: 'text-emerald-600 dark:text-emerald-400',
-    corFundo: 'bg-emerald-50 dark:bg-emerald-950/60',
+    corIcone: 'text-emerald-600',
+    corFundo: 'bg-emerald-50',
   },
   {
     id: 'melhorar_saude',
     titulo: 'Melhorar a saúde',
     icone: Flame,
     corIcone: 'text-amber-500',
-    corFundo: 'bg-amber-50 dark:bg-amber-950/60',
+    corFundo: 'bg-amber-50',
   },
   {
     id: 'ganhar_energia',
     titulo: 'Ganhar energia',
     icone: Zap,
-    corIcone: 'text-yellow-600 dark:text-yellow-400',
-    corFundo: 'bg-yellow-50 dark:bg-yellow-950/60',
+    corIcone: 'text-yellow-600',
+    corFundo: 'bg-yellow-50',
   },
   {
     id: 'antienvelhecimento',
     titulo: 'Antienvelhecimento e longevidade',
     icone: Sprout,
-    corIcone: 'text-lime-600 dark:text-lime-400',
-    corFundo: 'bg-lime-50 dark:bg-lime-950/60',
+    corIcone: 'text-lime-600',
+    corFundo: 'bg-lime-50',
   },
   {
     id: 'manter_peso',
     titulo: 'Manter o peso',
     icone: SlidersHorizontal,
-    corIcone: 'text-sky-600 dark:text-sky-400',
-    corFundo: 'bg-sky-50 dark:bg-sky-950/60',
+    corIcone: 'text-sky-600',
+    corFundo: 'bg-sky-50',
   },
   {
     id: 'outros',
     titulo: 'Outros',
     icone: MoreHorizontal,
-    corIcone: 'text-slate-500 dark:text-slate-400',
-    corFundo: 'bg-slate-100 dark:bg-slate-800',
+    corIcone: 'text-slate-500',
+    corFundo: 'bg-slate-100',
   },
 ] as const;
 
@@ -195,17 +195,17 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
     const metros = alt / 100;
     const imc = Number((pes / (metros * metros)).toFixed(1));
     let classificacao = 'Peso normal';
-    let corClasse = 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60';
+    let corClasse = 'text-emerald-600 bg-emerald-50';
 
     if (imc < 18.5) {
       classificacao = 'Abaixo do peso';
-      corClasse = 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60';
+      corClasse = 'text-sky-600 bg-sky-50';
     } else if (imc >= 25 && imc < 30) {
       classificacao = 'Sobrepeso';
-      corClasse = 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60';
+      corClasse = 'text-amber-600 bg-amber-50';
     } else if (imc >= 30) {
       classificacao = 'Obesidade';
-      corClasse = 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60';
+      corClasse = 'text-rose-600 bg-rose-50';
     }
 
     return { imc, classificacao, corClasse };
@@ -349,28 +349,27 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-[#F1F5F9] dark:bg-slate-950 flex justify-center items-center select-none animate-in fade-in duration-200"
+      className="fixed inset-0 z-[60] bg-[#F1F5F9] flex justify-center items-center select-none animate-in fade-in duration-200"
       data-purpose="editar-perfil-fullscreen-overlay"
     >
       {/* Container Mobile de Tela Cheia (Encobre AppHeader no topo e MenuInferior no rodapé) */}
-      <div className="w-full max-w-[430px] h-[100dvh] bg-[#F5F9FC] dark:bg-slate-900 flex flex-col justify-between relative shadow-2xl overflow-hidden">
+      <div className="w-full max-w-[430px] h-[100dvh] bg-[#F5F9FC] flex flex-col justify-between relative shadow-2xl overflow-hidden">
         
         {/* ==================== CABEÇALHO FIXO SUPERIOR ==================== */}
         <header
-          className="shrink-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 pb-3 flex items-center justify-between"
-          style={{ paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }}
+          className="shrink-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top,12px))] flex items-center justify-between"
         >
           <button
             type="button"
             onClick={onVoltar}
             disabled={estadoBotao === 'salvando'}
             aria-label="Voltar para a tela de perfil"
-            className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-2xl flex items-center justify-center text-[#0B2246] dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+            className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-2xl flex items-center justify-center text-[#0B2246] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
           >
             <ArrowLeft className="w-5 h-5 stroke-[2.2]" />
           </button>
 
-          <h1 className="text-[17px] font-extrabold text-[#0B2246] dark:text-white tracking-tight">
+          <h1 className="text-[17px] font-extrabold text-[#0B2246] tracking-tight">
             Editar Perfil
           </h1>
 
@@ -387,12 +386,12 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
         >
 
           {/* ==================== BLOCO 1: DADOS PESSOAIS ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                 Dados Pessoais
               </span>
-              <span className="text-[11px] font-medium text-slate-400 dark:text-slate-400">
+              <span className="text-[11px] font-medium text-slate-400">
                 <strong className="text-rose-500">*</strong> Obrigatório
               </span>
             </div>
@@ -401,7 +400,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="input-perfil-nome"
-                className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
               >
                 <User className="w-4 h-4 text-[#00C975] stroke-[2]" />
                 <span>Nome Completo</span>
@@ -425,14 +424,14 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     setNome(e.target.value);
                   }}
                   placeholder="Digite seu nome e sobrenome"
-                  className="w-full min-h-[48px] pl-4 pr-11 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all"
+                  className="w-full min-h-[48px] pl-4 pr-11 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all"
                 />
                 {nome.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setNome('')}
                     aria-label="Limpar nome"
-                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4 stroke-[2]" />
                   </button>
@@ -445,7 +444,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-perfil-cpf"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <CreditCard className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>CPF</span>
@@ -456,16 +455,16 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     Opcional
                   </span>
                 ) : cpfDigitosCount === 11 && statusCpf.valido ? (
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 stroke-[2.2]" />
                     CPF válido
                   </span>
                 ) : cpfDigitosCount === 11 && !statusCpf.valido ? (
-                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">
                     CPF inválido
                   </span>
                 ) : (
-                  <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                  <span className="text-[11px] font-medium text-amber-600">
                     {cpfDigitosCount}/11 dígitos
                   </span>
                 )}
@@ -482,10 +481,10 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                   value={cpf}
                   onChange={handleCpfChange}
                   placeholder="000.000.000-00"
-                  className={`w-full min-h-[48px] pl-4 pr-11 rounded-2xl border bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 text-sm font-mono font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all ${
+                  className={`w-full min-h-[48px] pl-4 pr-11 rounded-2xl border bg-slate-50/60 focus:bg-white text-sm font-mono font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all ${
                     cpfDigitosCount === 11 && !statusCpf.valido
                       ? 'border-rose-300 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      : 'border-slate-200 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
                   }`}
                 />
                 {cpf.length > 0 && (
@@ -493,7 +492,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     type="button"
                     onClick={() => setCpf('')}
                     aria-label="Limpar CPF"
-                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4 stroke-[2]" />
                   </button>
@@ -506,7 +505,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-perfil-nascimento"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <Calendar className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>Data de Nascimento</span>
@@ -519,12 +518,12 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       : 'Opcional'}
                   </span>
                 ) : nascimentoDigitosCount === 8 && statusNascimento.valido && statusNascimento.idade ? (
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 stroke-[2.2]" />
                     {statusNascimento.idade} anos
                   </span>
                 ) : nascimentoDigitosCount === 8 && !statusNascimento.valido ? (
-                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">
                     Data inválida
                   </span>
                 ) : (
@@ -545,10 +544,10 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                   value={dataNascimento}
                   onChange={handleDataNascimentoChange}
                   placeholder="DD/MM/AAAA"
-                  className={`w-full min-h-[48px] pl-4 pr-11 rounded-2xl border bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 text-sm font-mono font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all ${
+                  className={`w-full min-h-[48px] pl-4 pr-11 rounded-2xl border bg-slate-50/60 focus:bg-white text-sm font-mono font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all ${
                     nascimentoDigitosCount === 8 && !statusNascimento.valido
                       ? 'border-rose-300 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      : 'border-slate-200 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
                   }`}
                 />
                 {dataNascimento.length > 0 && (
@@ -556,7 +555,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     type="button"
                     onClick={() => setDataNascimento('')}
                     aria-label="Limpar data de nascimento"
-                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4 stroke-[2]" />
                   </button>
@@ -566,8 +565,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
           </section>
 
           {/* ==================== BLOCO 2: CANAIS DE CONTATO ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
               Canais de Contato
             </span>
 
@@ -576,7 +575,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-perfil-telefone"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <Phone className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>Telefone / WhatsApp</span>
@@ -587,12 +586,12 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     Opcional
                   </span>
                 ) : statusTelefone.valido ? (
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 stroke-[2.2]" />
                     Formato válido
                   </span>
                 ) : (
-                  <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                  <span className="text-[11px] font-medium text-amber-600">
                     DDD + Número
                   </span>
                 )}
@@ -609,14 +608,14 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                   value={telefone}
                   onChange={handleTelefoneChange}
                   placeholder="(00) 00000-0000"
-                  className="w-full min-h-[48px] pl-4 pr-11 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-mono font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all"
+                  className="w-full min-h-[48px] pl-4 pr-11 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-mono font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all"
                 />
                 {telefone.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setTelefone('')}
                     aria-label="Limpar telefone"
-                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                    className="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4 stroke-[2]" />
                   </button>
@@ -629,13 +628,13 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-perfil-email"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <Mail className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>E-mail Cadastrado</span>
                 </label>
 
-                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/70 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                   <Lock className="w-2.5 h-2.5 stroke-[2.2]" />
                   Somente leitura
                 </span>
@@ -648,10 +647,10 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                 disabled
                 readOnly
                 value={perfilAtual.email || ''}
-                className="w-full min-h-[48px] px-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/80 cursor-not-allowed select-all"
+                className="w-full min-h-[48px] px-4 rounded-2xl border border-slate-200/80 text-sm font-medium text-slate-500 bg-slate-100/90 cursor-not-allowed select-all"
               />
 
-              <p className="text-[11px] text-slate-400 dark:text-slate-400 leading-relaxed flex items-center gap-1.5 pt-0.5">
+              <p className="text-[11px] text-slate-400 leading-relaxed flex items-center gap-1.5 pt-0.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0 stroke-[2]" />
                 <span>O e-mail é o identificador único de segurança da sua conta no Jejuar.</span>
               </p>
@@ -659,13 +658,13 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
           </section>
 
           {/* ==================== BLOCO 3: BIOMETRIA & METAS CORPORAIS (ONBOARDING) ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
                   Biometria & Metas Corporais
                 </span>
-                <span className="text-[11px] text-slate-400 dark:text-slate-400">
+                <span className="text-[11px] text-slate-400">
                   Dados iniciais configurados no seu Onboarding
                 </span>
               </div>
@@ -683,7 +682,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
 
             {/* 6. Sexo Biológico (Exclusivamente Feminino ou Masculino para cálculos biológicos) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#0B2246] dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#0B2246] block">
                 Sexo Biológico (Cálculo Metabólico)
               </label>
 
@@ -693,8 +692,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                   onClick={() => setGenero('feminino')}
                   className={`min-h-[48px] px-3 rounded-2xl border font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer ${
                     genero === 'feminino'
-                      ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-[#00C975] text-[#0B2246] dark:text-white ring-2 ring-[#00C975]/20'
-                      : 'bg-slate-50/70 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+                      ? 'bg-emerald-50/90 border-[#00C975] text-[#0B2246] ring-2 ring-[#00C975]/20'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" />
@@ -709,8 +708,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                   onClick={() => setGenero('masculino')}
                   className={`min-h-[48px] px-3 rounded-2xl border font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer ${
                     genero === 'masculino'
-                      ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-[#00C975] text-[#0B2246] dark:text-white ring-2 ring-[#00C975]/20'
-                      : 'bg-slate-50/70 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+                      ? 'bg-emerald-50/90 border-[#00C975] text-[#0B2246] ring-2 ring-[#00C975]/20'
+                      : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0" />
@@ -727,7 +726,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-perfil-altura"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <Ruler className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>Altura</span>
@@ -749,7 +748,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                     setAlturaTexto(e.target.value.replace(/\D/g, '').slice(0, 3));
                   }}
                   placeholder="165"
-                  className="w-full min-h-[48px] pl-4 pr-14 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] dark:text-white outline-hidden transition-all"
+                  className="w-full min-h-[48px] pl-4 pr-14 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] outline-hidden transition-all"
                 />
                 <span className="absolute right-4 text-xs font-bold text-slate-400 pointer-events-none">
                   cm
@@ -763,7 +762,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="input-perfil-peso-inicial"
-                  className="text-[11px] font-bold text-slate-500 dark:text-slate-300 block truncate"
+                  className="text-[11px] font-bold text-slate-500 block truncate"
                 >
                   Peso Inicial
                 </label>
@@ -778,7 +777,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       setPesoInicialTexto(limparEntradaPesoDecimal(e.target.value));
                     }}
                     placeholder="70.0"
-                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] dark:text-white outline-hidden transition-all"
+                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] outline-hidden transition-all"
                   />
                   <span className="absolute right-2.5 text-[11px] font-bold text-slate-400 pointer-events-none">
                     kg
@@ -790,7 +789,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="input-perfil-peso-atual"
-                  className="text-[11px] font-bold text-[#0B2246] dark:text-white block truncate"
+                  className="text-[11px] font-bold text-[#0B2246] block truncate"
                 >
                   Peso Atual
                 </label>
@@ -805,7 +804,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       setPesoAtualTexto(limparEntradaPesoDecimal(e.target.value));
                     }}
                     placeholder="68.0"
-                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] dark:text-white outline-hidden transition-all"
+                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/15 text-sm font-mono font-bold text-[#0B2246] outline-hidden transition-all"
                   />
                   <span className="absolute right-2.5 text-[11px] font-bold text-slate-400 pointer-events-none">
                     kg
@@ -817,7 +816,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="input-perfil-peso-meta"
-                  className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 block truncate"
+                  className="text-[11px] font-bold text-emerald-600 block truncate"
                 >
                   Meta Peso
                 </label>
@@ -832,7 +831,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       setPesoDesejadoTexto(limparEntradaPesoDecimal(e.target.value));
                     }}
                     placeholder="63.0"
-                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/20 text-sm font-mono font-bold text-emerald-700 dark:text-emerald-300 outline-hidden transition-all"
+                    className="w-full min-h-[48px] pl-3 pr-8 rounded-2xl border border-emerald-200 bg-emerald-50/40 focus:bg-white focus:border-[#00C975] focus:ring-2 focus:ring-[#00C975]/20 text-sm font-mono font-bold text-emerald-700 outline-hidden transition-all"
                   />
                   <span className="absolute right-2.5 text-[11px] font-bold text-emerald-500 pointer-events-none">
                     kg
@@ -843,19 +842,19 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
           </section>
 
           {/* ==================== BLOCO 4: PERFIL METABÓLICO & OBJETIVOS (ONBOARDING) ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
                 Objetivos & Experiência no Jejum
               </span>
-              <span className="text-[11px] text-slate-400 dark:text-slate-400">
+              <span className="text-[11px] text-slate-400">
                 Usado para calibrar seu protocolo recomendado
               </span>
             </div>
 
             {/* 9. Objetivo Principal */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5">
+              <label className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-[#00C975] stroke-[2]" />
                 <span>Qual é o seu principal objetivo?</span>
               </label>
@@ -871,8 +870,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       onClick={() => setObjetivoPrincipal(item.id)}
                       className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl border text-left flex items-center justify-between transition-all active:scale-[0.99] cursor-pointer ${
                         ativo
-                          ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-[#00C975] ring-2 ring-[#00C975]/15'
-                          : 'bg-slate-50/60 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-100/70'
+                          ? 'bg-emerald-50/80 border-[#00C975] ring-2 ring-[#00C975]/15'
+                          : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/70'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -884,8 +883,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                         <span
                           className={`text-xs font-bold ${
                             ativo
-                              ? 'text-[#0B2246] dark:text-white'
-                              : 'text-slate-700 dark:text-slate-300'
+                              ? 'text-[#0B2246]'
+                              : 'text-slate-700'
                           }`}
                         >
                           {item.titulo}
@@ -896,7 +895,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                         className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
                           ativo
                             ? 'bg-[#00C975] text-white'
-                            : 'border border-slate-300 dark:border-slate-600'
+                            : 'border border-slate-300'
                         }`}
                       >
                         {ativo && <Check className="w-3 h-3 stroke-[3]" />}
@@ -908,8 +907,8 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
             </div>
 
             {/* 10. Experiência com Jejum Intermitente */}
-            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
-              <label className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5">
+            <div className="space-y-2 pt-2 border-t border-slate-100">
+              <label className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5">
                 <Flame className="w-4 h-4 text-amber-500 stroke-[2]" />
                 <span>Sua experiência com o jejum intermitente</span>
               </label>
@@ -924,21 +923,21 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                       onClick={() => setExperienciaJejum(exp.id)}
                       className={`w-full min-h-[52px] px-3.5 py-2.5 rounded-2xl border text-left flex items-center justify-between transition-all active:scale-[0.99] cursor-pointer ${
                         ativo
-                          ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-[#00C975] ring-2 ring-[#00C975]/15'
-                          : 'bg-slate-50/60 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-700/70 hover:bg-slate-100/70'
+                          ? 'bg-emerald-50/80 border-[#00C975] ring-2 ring-[#00C975]/15'
+                          : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/70'
                       }`}
                     >
                       <div className="pr-2">
                         <span
                           className={`text-xs font-bold block ${
                             ativo
-                              ? 'text-[#0B2246] dark:text-white'
-                              : 'text-slate-700 dark:text-slate-300'
+                              ? 'text-[#0B2246]'
+                              : 'text-slate-700'
                           }`}
                         >
                           {exp.titulo}
                         </span>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-400 block mt-0.5">
+                        <span className="text-[11px] text-slate-400 block mt-0.5">
                           {exp.subtitulo}
                         </span>
                       </div>
@@ -947,7 +946,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                         className={`w-5 h-5 rounded-full shrink-0 flex items-center justify-center transition-colors ${
                           ativo
                             ? 'bg-[#00C975] text-white'
-                            : 'border border-slate-300 dark:border-slate-600'
+                            : 'border border-slate-300'
                         }`}
                       >
                         {ativo && <Check className="w-3 h-3 stroke-[3]" />}
@@ -962,17 +961,16 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
 
         {/* ==================== RODAPÉ FIXO NA ZONA DO POLEGAR (SAFE AREA) ==================== */}
         <footer
-          className="shrink-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-4 pt-3 space-y-2.5"
-          style={{ paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
+          className="shrink-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom,16px))] space-y-2.5"
         >
           {/* Alerta de Erro Ancorado Logo Acima do Botão Salvar Alterações */}
           {mensagemErro && (
             <div
               role="alert"
-              className="pl-3.5 pr-1 py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs font-semibold flex items-center justify-between gap-2 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200"
+              className="pl-3.5 pr-1 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center justify-between gap-2 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200"
             >
               <div className="flex items-start gap-2.5 py-0.5">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400 stroke-[2.2]" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 stroke-[2.2]" />
                 <span className="leading-relaxed">{mensagemErro}</span>
               </div>
 
@@ -980,7 +978,7 @@ export const EditProfileSection: React.FC<EditProfileSectionProps> = ({
                 type="button"
                 onClick={() => setMensagemErro(null)}
                 aria-label="Fechar aviso"
-                className="min-w-[44px] min-h-[44px] shrink-0 rounded-xl flex items-center justify-center text-rose-500 hover:bg-rose-100/80 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer"
+                className="min-w-[44px] min-h-[44px] shrink-0 rounded-xl flex items-center justify-center text-rose-500 hover:bg-rose-100/80 active:scale-95 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4 stroke-[2.2]" />
               </button>

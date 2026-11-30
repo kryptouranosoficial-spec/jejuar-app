@@ -1,7 +1,7 @@
 /**
  * @file ModalAlterarSenha.tsx
  * @description Tela cheia de Alteração de Senha de Acesso do aplicativo Jejuar.
- * Segue exatamente a mesma arquitetura de UX/UI de alto nível da tela de Editar Perfil:
+ * Segue exatamente a mesma arquitetura de UX/UI de alto nível e paleta 100% clara (Light Mode) da tela de Editar Perfil:
  * - Assume 100% da tela (fixed inset-0 z-[60]), encobrindo o cabeçalho global e o menu inferior.
  * - Cabeçalho superior fixo com botão Voltar e botão X de alta qualidade (touch targets >= 44x44px).
  * - Verificação em tempo real da Senha Atual conforme o usuário digita.
@@ -105,10 +105,10 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
   const infoForcaSenha = useMemo(() => {
     if (novaSenha.length === 0) {
       return {
-        largura: '0%',
+        classeLargura: 'w-0',
         rotulo: 'Digite a nova senha',
-        corTexto: 'text-slate-400 dark:text-slate-400',
-        corBarra: 'bg-slate-200 dark:bg-slate-700',
+        corTexto: 'text-slate-400',
+        corBarra: 'bg-slate-200',
       };
     }
 
@@ -119,26 +119,26 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
 
     if (!temTamanhoMinimo || pontos <= 1) {
       return {
-        largura: '35%',
+        classeLargura: 'w-[35%]',
         rotulo: 'Senha fraca',
-        corTexto: 'text-amber-600 dark:text-amber-400',
+        corTexto: 'text-amber-600',
         corBarra: 'bg-amber-500',
       };
     }
 
     if (pontos === 2) {
       return {
-        largura: '75%',
+        classeLargura: 'w-3/4',
         rotulo: 'Senha forte',
-        corTexto: 'text-emerald-600 dark:text-emerald-400',
+        corTexto: 'text-emerald-600',
         corBarra: 'bg-[#00C975]',
       };
     }
 
     return {
-      largura: '100%',
+      classeLargura: 'w-full',
       rotulo: 'Segurança excelente',
-      corTexto: 'text-emerald-600 dark:text-emerald-400',
+      corTexto: 'text-emerald-600',
       corBarra: 'bg-emerald-500',
     };
   }, [novaSenha, temTamanhoMinimo, temLetrasENumeros]);
@@ -235,33 +235,32 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-[#F1F5F9] dark:bg-slate-950 flex justify-center items-center select-none animate-in fade-in duration-200"
+      className="fixed inset-0 z-[60] bg-[#F1F5F9] flex justify-center items-center select-none animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="titulo-tela-alterar-senha"
       data-purpose="alterar-senha-fullscreen-overlay"
     >
       {/* Container Mobile de Tela Cheia (Encobre AppHeader no topo e MenuInferior no rodapé) */}
-      <div className="w-full max-w-[430px] h-[100dvh] bg-[#F5F9FC] dark:bg-slate-900 flex flex-col justify-between relative shadow-2xl overflow-hidden">
+      <div className="w-full max-w-[430px] h-[100dvh] bg-[#F5F9FC] flex flex-col justify-between relative shadow-2xl overflow-hidden">
         
         {/* ==================== CABEÇALHO FIXO SUPERIOR ==================== */}
         <header
-          className="shrink-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 pb-3 flex items-center justify-between"
-          style={{ paddingTop: 'max(12px, env(safe-area-inset-top, 12px))' }}
+          className="shrink-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top,12px))] flex items-center justify-between"
         >
           <button
             type="button"
             onClick={onFechar}
             disabled={estadoBotao === 'salvando'}
             aria-label="Voltar para a tela de perfil"
-            className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-2xl flex items-center justify-center text-[#0B2246] dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+            className="min-h-[44px] min-w-[44px] -ml-1.5 rounded-2xl flex items-center justify-center text-[#0B2246] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
           >
             <ArrowLeft className="w-5 h-5 stroke-[2.2]" />
           </button>
 
           <h1
             id="titulo-tela-alterar-senha"
-            className="text-[17px] font-extrabold text-[#0B2246] dark:text-white tracking-tight"
+            className="text-[17px] font-extrabold text-[#0B2246] tracking-tight"
           >
             Alterar Senha de Acesso
           </h1>
@@ -272,7 +271,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
             onClick={onFechar}
             disabled={estadoBotao === 'salvando'}
             aria-label="Fechar tela de alterar senha"
-            className="min-h-[44px] min-w-[44px] -mr-1.5 rounded-2xl flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-[#0B2246] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+            className="min-h-[44px] min-w-[44px] -mr-1.5 rounded-2xl flex items-center justify-center text-slate-500 hover:text-[#0B2246] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
           >
             <X className="w-5 h-5 stroke-[2.2]" />
           </button>
@@ -286,12 +285,12 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
           className="flex-1 w-full overflow-y-auto px-4 pt-4 pb-8 space-y-4"
         >
           {/* ==================== BLOCO 1: VERIFICAÇÃO DE IDENTIDADE ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                 Identidade Atual
               </span>
-              <span className="text-[11px] font-medium text-slate-400 dark:text-slate-400">
+              <span className="text-[11px] font-medium text-slate-400">
                 <strong className="text-rose-500">*</strong> Obrigatório
               </span>
             </div>
@@ -301,7 +300,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-senha-atual"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <KeyRound className="w-4 h-4 text-amber-500 stroke-[2]" />
                   <span>Senha Atual</span>
@@ -317,13 +316,13 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                   </span>
                 )}
                 {senhaAtualConfirmadaAoVivo === 'correta' && (
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full flex items-center gap-1 animate-in fade-in duration-150">
+                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1 animate-in fade-in duration-150">
                     <CheckCircle2 className="w-3 h-3 stroke-[2.3]" />
                     Senha atual confirmada
                   </span>
                 )}
                 {senhaAtualConfirmadaAoVivo === 'incorreta' && (
-                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">
                     Ainda não confere
                   </span>
                 )}
@@ -342,10 +341,10 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     setSenhaAtual(e.target.value);
                   }}
                   placeholder="Digite sua senha de acesso atual"
-                  className={`w-full min-h-[48px] pl-4 pr-22 rounded-2xl border bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 text-sm font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all ${
+                  className={`w-full min-h-[48px] pl-4 pr-22 rounded-2xl border bg-slate-50/60 focus:bg-white text-sm font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all ${
                     senhaAtualConfirmadaAoVivo === 'correta'
-                      ? 'border-emerald-400 dark:border-emerald-500/80 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      ? 'border-emerald-400 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      : 'border-slate-200 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
                   }`}
                 />
 
@@ -359,7 +358,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                         setSenhaAtual('');
                       }}
                       aria-label="Limpar senha atual"
-                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                     >
                       <X className="w-4 h-4 stroke-[2.2]" />
                     </button>
@@ -369,7 +368,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     type="button"
                     onClick={() => setMostrarSenhaAtual((prev) => !prev)}
                     aria-label={mostrarSenhaAtual ? 'Ocultar senha atual' : 'Mostrar senha atual'}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] dark:hover:text-white active:scale-95 transition-all cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] active:scale-95 transition-all cursor-pointer"
                   >
                     {mostrarSenhaAtual ? (
                       <EyeOff className="w-4.5 h-4.5 stroke-[2]" />
@@ -383,8 +382,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
           </section>
 
           {/* ==================== BLOCO 2: DEFINIÇÃO DA NOVA SENHA ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-4">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-4">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
               Nova Credencial de Acesso
             </span>
 
@@ -393,7 +392,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-nova-senha"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <Lock className="w-4 h-4 text-[#00C975] stroke-[2]" />
                   <span>Nova Senha</span>
@@ -420,7 +419,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     setNovaSenha(e.target.value);
                   }}
                   placeholder="Mínimo de 8 caracteres (letras e números)"
-                  className="w-full min-h-[48px] pl-4 pr-22 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all"
+                  className="w-full min-h-[48px] pl-4 pr-22 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15 text-sm font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all"
                 />
 
                 <div className="absolute right-1 flex items-center">
@@ -432,7 +431,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                         setNovaSenha('');
                       }}
                       aria-label="Limpar nova senha"
-                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                     >
                       <X className="w-4 h-4 stroke-[2.2]" />
                     </button>
@@ -442,7 +441,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     type="button"
                     onClick={() => setMostrarNovaSenha((prev) => !prev)}
                     aria-label={mostrarNovaSenha ? 'Ocultar nova senha' : 'Mostrar nova senha'}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] dark:hover:text-white active:scale-95 transition-all cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] active:scale-95 transition-all cursor-pointer"
                   >
                     {mostrarNovaSenha ? (
                       <EyeOff className="w-4.5 h-4.5 stroke-[2]" />
@@ -454,10 +453,9 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
               </div>
 
               {/* Barra Visual de Força da Senha */}
-              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-700/70 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-300 ${infoForcaSenha.corBarra}`}
-                  style={{ width: infoForcaSenha.largura }}
+                  className={`h-full rounded-full transition-all duration-300 ${infoForcaSenha.corBarra} ${infoForcaSenha.classeLargura}`}
                 />
               </div>
             </div>
@@ -467,7 +465,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-confirmar-senha"
-                  className="text-xs font-bold text-[#0B2246] dark:text-slate-200 flex items-center gap-1.5"
+                  className="text-xs font-bold text-[#0B2246] flex items-center gap-1.5"
                 >
                   <ShieldCheck className="w-4 h-4 text-slate-400 stroke-[2]" />
                   <span>Confirmar Nova Senha</span>
@@ -481,12 +479,12 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     Repita a senha
                   </span>
                 ) : senhasCoincidem ? (
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full flex items-center gap-1 animate-in fade-in duration-150">
+                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full flex items-center gap-1 animate-in fade-in duration-150">
                     <CheckCircle2 className="w-3 h-3 stroke-[2.3]" />
                     Senhas coincidem
                   </span>
                 ) : (
-                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">
                     Ainda não coincide
                   </span>
                 )}
@@ -505,10 +503,10 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                     setConfirmarSenha(e.target.value);
                   }}
                   placeholder="Digite novamente a nova senha"
-                  className={`w-full min-h-[48px] pl-4 pr-22 rounded-2xl border bg-slate-50/60 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 text-sm font-semibold text-[#0B2246] dark:text-white placeholder:text-slate-400 outline-hidden transition-all ${
+                  className={`w-full min-h-[48px] pl-4 pr-22 rounded-2xl border bg-slate-50/60 focus:bg-white text-sm font-semibold text-[#0B2246] placeholder:text-slate-400 outline-hidden transition-all ${
                     confirmarSenha.length > 0 && senhasCoincidem
-                      ? 'border-emerald-400 dark:border-emerald-500/80 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      ? 'border-emerald-400 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
+                      : 'border-slate-200 focus:border-[#00C975] focus:ring-3 focus:ring-[#00C975]/15'
                   }`}
                 />
 
@@ -521,7 +519,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                         setConfirmarSenha('');
                       }}
                       aria-label="Limpar confirmação de senha"
-                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 active:scale-95 transition-all cursor-pointer"
+                      className="min-w-[40px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95 transition-all cursor-pointer"
                     >
                       <X className="w-4 h-4 stroke-[2.2]" />
                     </button>
@@ -535,7 +533,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                         ? 'Ocultar confirmação de senha'
                         : 'Mostrar confirmação de senha'
                     }
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] dark:hover:text-white active:scale-95 transition-all cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-[#0B2246] active:scale-95 transition-all cursor-pointer"
                   >
                     {mostrarConfirmarSenha ? (
                       <EyeOff className="w-4.5 h-4.5 stroke-[2]" />
@@ -549,8 +547,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
           </section>
 
           {/* ==================== BLOCO 3: CHECKLIST EM TEMPO REAL DE REQUISITOS ==================== */}
-          <section className="bg-white dark:bg-slate-800/90 rounded-3xl p-4 border border-slate-100 dark:border-slate-700/70 shadow-2xs space-y-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">
+          <section className="bg-white rounded-3xl p-4 border border-slate-100 shadow-2xs space-y-3">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
               Verificação em Tempo Real
             </span>
 
@@ -561,7 +559,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     temTamanhoMinimo
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-400'
+                      : 'bg-slate-100 text-slate-400'
                   }`}
                 >
                   <Check className="w-3 h-3 stroke-[3]" />
@@ -569,8 +567,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                 <span
                   className={`text-xs font-semibold transition-colors ${
                     temTamanhoMinimo
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-emerald-700'
+                      : 'text-slate-500'
                   }`}
                 >
                   Pelo menos 8 caracteres ({novaSenha.length}/8)
@@ -583,7 +581,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     temLetrasENumeros
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-400'
+                      : 'bg-slate-100 text-slate-400'
                   }`}
                 >
                   <Check className="w-3 h-3 stroke-[3]" />
@@ -591,8 +589,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                 <span
                   className={`text-xs font-semibold transition-colors ${
                     temLetrasENumeros
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-emerald-700'
+                      : 'text-slate-500'
                   }`}
                 >
                   Combinação de letras e números
@@ -605,7 +603,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     diferenteDaAtual
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-400'
+                      : 'bg-slate-100 text-slate-400'
                   }`}
                 >
                   <Check className="w-3 h-3 stroke-[3]" />
@@ -613,8 +611,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                 <span
                   className={`text-xs font-semibold transition-colors ${
                     diferenteDaAtual
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-emerald-700'
+                      : 'text-slate-500'
                   }`}
                 >
                   Diferente da senha utilizada atualmente
@@ -627,7 +625,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     senhasCoincidem
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-400'
+                      : 'bg-slate-100 text-slate-400'
                   }`}
                 >
                   <Check className="w-3 h-3 stroke-[3]" />
@@ -635,8 +633,8 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                 <span
                   className={`text-xs font-semibold transition-colors ${
                     senhasCoincidem
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-emerald-700'
+                      : 'text-slate-500'
                   }`}
                 >
                   Nova senha e confirmação idênticas
@@ -648,17 +646,16 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
 
         {/* ==================== RODAPÉ FIXO NA ZONA DO POLEGAR (SAFE AREA) ==================== */}
         <footer
-          className="shrink-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-4 pt-3 space-y-2.5"
-          style={{ paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))' }}
+          className="shrink-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom,16px))] space-y-2.5"
         >
           {/* Alerta de Erro Ancorado Logo Acima do Botão Atualizar Senha */}
           {mensagemErro && (
             <div
               role="alert"
-              className="pl-3.5 pr-1 py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs font-semibold flex items-center justify-between gap-2 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200"
+              className="pl-3.5 pr-1 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center justify-between gap-2 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200"
             >
               <div className="flex items-start gap-2.5 py-0.5">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400 stroke-[2.2]" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 stroke-[2.2]" />
                 <span className="leading-relaxed">{mensagemErro}</span>
               </div>
 
@@ -666,7 +663,7 @@ export const ModalAlterarSenha: React.FC<ModalAlterarSenhaProps> = ({
                 type="button"
                 onClick={() => setMensagemErro(null)}
                 aria-label="Fechar aviso"
-                className="min-w-[44px] min-h-[44px] shrink-0 rounded-xl flex items-center justify-center text-rose-500 hover:bg-rose-100/80 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer"
+                className="min-w-[44px] min-h-[44px] shrink-0 rounded-xl flex items-center justify-center text-rose-500 hover:bg-rose-100/80 active:scale-95 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4 stroke-[2.2]" />
               </button>

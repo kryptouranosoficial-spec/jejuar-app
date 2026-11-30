@@ -18,6 +18,7 @@ import { CardMetricasGamificadas } from './CardMetricasGamificadas';
 import { VitrineConquistasPerfil } from './VitrineConquistasPerfil';
 import { MenuGroupedInsetList } from './MenuGroupedInsetList';
 import { EditProfileSection } from './EditProfileSection';
+import { SobreJejuarSection } from './SobreJejuarSection';
 import { ModalEscolherAvatar } from './ModalEscolherAvatar';
 import { ModalAlterarSenha } from './ModalAlterarSenha';
 import { ModalConfirmarLogout } from './ModalConfirmarLogout';
@@ -44,8 +45,8 @@ export const PerfilScreen: React.FC<PerfilScreenProps> = ({
   onAbrirNotificacoes,
   onAtualizarBiometria,
 }) => {
-  // Controle de tela atual (Visão Geral vs Subtela de Edição)
-  const [subtelaAtiva, setSubtelaAtiva] = useState<'geral' | 'editar'>('geral');
+  // Controle de tela atual (Visão Geral vs Subtela de Edição vs Subtela Sobre o Jejuar)
+  const [subtelaAtiva, setSubtelaAtiva] = useState<'geral' | 'editar' | 'sobre'>('geral');
 
   // Estado dos dados cadastrais e biométricos do perfil (incluindo dados do Onboarding)
   const [dadosPerfil, setDadosPerfil] = useState<DadosPerfilUsuario>(() => {
@@ -196,6 +197,15 @@ export const PerfilScreen: React.FC<PerfilScreenProps> = ({
     );
   }
 
+  // Se a subtela "Sobre o Jejuar" estiver ativa, renderiza a página institucional e de missão
+  if (subtelaAtiva === 'sobre') {
+    return (
+      <SobreJejuarSection
+        onVoltar={() => setSubtelaAtiva('geral')}
+      />
+    );
+  }
+
   return (
     <div className="w-full flex-1 px-4 pt-3 pb-24 overflow-y-auto space-y-4 select-none relative">
       {/* Toast de Confirmação */}
@@ -238,6 +248,7 @@ export const PerfilScreen: React.FC<PerfilScreenProps> = ({
         onAbrirNotificacoes={onAbrirNotificacoes}
         onAbrirAlterarSenha={() => setModalSenhaAberto(true)}
         onExportarBackupLGPD={handleExportarBackup}
+        onAbrirSobreJejuar={() => setSubtelaAtiva('sobre')}
         onAbrirModalLogout={() => setModalLogoutAberto(true)}
         onAbrirModalExcluir={() => setModalExcluirAberto(true)}
       />
